@@ -243,7 +243,7 @@ class CLITests(unittest.TestCase):
             with patch("builtins.print"):
                 cli.main(
                     [
-                        "kubera-request",
+                        "analysis-export",
                         str(inp),
                         "--interval",
                         "60",

@@ -1,7 +1,7 @@
 {
   "name": "kubera-india-trader",
-  "description": "Indian equity research with Jainam data, ATR risk reviews, reproducible replay and KuberaOS inputs.",
-  "version": "0.1.0",
+  "description": "Indian equity research with Jainam data, ATR risk reviews, reproducible replay and portable analysis exports.",
+  "version": "0.1.1",
   "author": {
     "name": "Sreenivasulu Malkari; upstream India/Jake contributors credited in LICENSE"
   },

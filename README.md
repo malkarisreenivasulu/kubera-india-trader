@@ -1,8 +1,8 @@
 # Kubera India Trader
 
-Indian equity research skills with **Jainam XTS + ProTrade v2**, deterministic trend studies, ATR risk reviews, chronological holdout replay, and a **KuberaOS** analysis bridge.
+Indian equity research skills with **Jainam XTS + ProTrade v2**, deterministic trend studies, ATR risk reviews, chronological holdout replay, and portable analysis exports.
 
-A maintained extension of [niftytrader36/india-day-trader-skill](https://github.com/niftytrader36/india-day-trader-skill), originally based on [Jake Schincariol's day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill). MIT; upstream attribution is preserved. This is an independent community project, not affiliated with or endorsed by Jainam, NSE, the upstream authors or any broker.
+Built for Indian equity research with Jainam data, transparent risk reviews and reproducible analysis. MIT licensed. This is an independent community project, not affiliated with or endorsed by Jainam, NSE or any broker.
 
 **No profitability is established. New Jainam tools are read-only and cannot place, modify or cancel an order.** The inherited Kite-specific manual broker workflow is separate. No live process is started by installing this pack.
 
@@ -16,7 +16,7 @@ A maintained extension of [niftytrader36/india-day-trader-skill](https://github.
 | Data-quality gates | Rejects duplicate, unordered, gapped, invalid or nonfinite bars; excludes forming bars; stale/source/warm-up reasons remain visible |
 | ATR risk review | Tick-rounded stop proposals, cost-aware risk/notional sizing and monotone trailing proposals; no broker modifications |
 | Reproducible research | Input SHA-256, explicit as-of clock, chronological fixed holdout, next-bar-open fills, adverse slippage and stop-first ambiguity handling |
-| KuberaOS bridge | Generates its existing technical-snapshot input JSON without changing core engines or routes |
+| Portable analysis export | Generates timestamped OHLCV JSON for user-owned analysis tools |
 | Codex + Claude | New `$kubera-india-trader` skill plus the 11 inherited India skills; runnable offline synthetic demo |
 
 These are implemented features, not a claim to be the best or a guaranteed trading edge. See [research assumptions](kubera-india-trader/references/research.md) for material limitations.
@@ -31,7 +31,7 @@ cd kubera-india-trader
 python3 kubera-india-trader/scripts/kubera.py doctor
 python3 kubera-india-trader/scripts/kubera.py analyze examples/synthetic-session.json --interval 60 --tick 0.05 --as-of 1796969701
 python3 kubera-india-trader/scripts/kubera.py replay examples/synthetic-session.json --interval 60
-python3 kubera-india-trader/scripts/kubera.py kubera-request examples/synthetic-session.json --interval 60 --output /tmp/kubera-request.json
+python3 kubera-india-trader/scripts/kubera.py analysis-export examples/synthetic-session.json --interval 60 --output /tmp/analysis-export.json
 python3 -B -m unittest discover -s tests -q
 ```
 
@@ -87,9 +87,9 @@ Inherited dated holiday, closing-auction, fee and broker square-off assumptions 
 
 For swing research, [india-swing-trader](https://github.com/niftytrader36/india-swing-trader) is a complementary separate project; its engine is not bundled or represented as implemented here.
 
-## KuberaOS
+## Portable exports
 
-[Integration guide](kubera-india-trader/references/kuberaos.md). Generate an input artifact for `POST /api/v1/quant/technical-snapshot`; review it before sending it to your own local instance. The public pack does not ship KuberaOS, touch its private configuration or start the automated MIS runner.
+`analysis-export` writes completed candles with explicit timestamps and source-independent OHLCV fields for your own analysis tools. It does not start a service or send data to any endpoint. Review its interval and as-of settings before use.
 
 ## Fine print
 

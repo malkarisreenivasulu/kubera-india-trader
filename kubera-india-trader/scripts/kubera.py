@@ -30,19 +30,19 @@ def save(doc, path):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
-    for name in ("analyze", "replay", "kubera-request"):
+    for name in ("analyze", "replay", "analysis-export"):
         q = sub.add_parser(name)
         q.add_argument("input", type=Path)
         q.add_argument("--output", type=Path)
         q.add_argument("--interval", type=int, choices=(60, 300, 900), default=300)
-        if name in ("analyze", "kubera-request"):
+        if name in ("analyze", "analysis-export"):
             q.add_argument("--as-of", type=float, default=None, help="Unix UTC seconds; omit for actual now")
         if name == "analyze":
             q.add_argument("--tick", type=float, required=True, help="Today's verified exchange tick")
             q.add_argument("--capital", type=float, default=100000)
             q.add_argument("--risk-pct", type=float, default=0.25)
             q.add_argument("--max-notional", type=float, default=10000)
-        if name != "kubera-request":
+        if name != "analysis-export":
             q.add_argument(
                 "--cost-bps", type=float, default=10, help="Estimated per side, not current tax rates"
             )
@@ -139,7 +139,7 @@ def main(argv=None):
             now = time.time() if a.as_of is None else a.as_of
             bars = [b for b in bars_from(doc, a.interval) if b["time"] + a.interval <= now]
             if len(bars) < 2:
-                raise ValueError("Need two completed candles for KuberaOS")
+                raise ValueError("Need two completed candles for analysis export")
             result = {
                 "symbol": doc.get("symbol"),
                 "timeframe": str(a.interval // 60) + "m",

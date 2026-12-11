@@ -1,6 +1,6 @@
 ---
 name: kubera-india-trader
-description: Research Indian equity intraday setups using Jainam XTS or ProTrade candles, review ATR risk and trailing stops, replay fixed rules after estimated costs, and prepare KuberaOS technical-snapshot inputs. Use for broker-data validation and reproducible decision support; this skill does not execute orders.
+description: Research Indian equity intraday setups using Jainam XTS or ProTrade candles, review ATR risk and trailing stops, replay fixed rules after estimated costs, and prepare portable OHLCV analysis exports. Use for broker-data validation and reproducible decision support; this skill does not execute orders.
 ---
 
 # Kubera India Trader
@@ -11,7 +11,7 @@ Use this skill for Indian equity research with explicit source, clock and risk c
 python3 scripts/kubera.py doctor
 python3 scripts/kubera.py analyze INPUT.json --interval 300 --tick VERIFIED_TICK
 python3 scripts/kubera.py replay INPUT.json --interval 300 --cost-bps ESTIMATE --slippage-bps ESTIMATE
-python3 scripts/kubera.py kubera-request INPUT.json --output REQUEST.json
+python3 scripts/kubera.py analysis-export INPUT.json --output REQUEST.json
 ```
 
 `VERIFIED_TICK` and `ESTIMATE` are placeholders requiring actual verified input, not shell-ready values. Use the runnable synthetic example in the repository README when no broker data is available; label it synthetic.
@@ -32,8 +32,8 @@ Obtain today's tick and price bands from the broker/exchange. The tools do not e
 
 For replay interpretation and risk sizing read [research assumptions](references/research.md). Keep the sample split fixed before comparing results. Do not present a synthetic example, in-sample fit, Monte Carlo frequency or historical win rate as a calibrated probability of future profit. No component establishes that this strategy is profitable.
 
-## KuberaOS and inherited skills
+## Portable exports and inherited skills
 
-Read [KuberaOS integration](references/kuberaos.md) when preparing an API request. The bridge generates JSON for the existing technical-snapshot endpoint; it does not change KuberaOS engines, call external execution services or install server processes.
+`analysis-export` writes completed timestamped OHLCV candles for the user's analysis tools. It makes no HTTP request, installs no server and exposes no execution hooks. Use `--as-of` for reproducible historical exports; omit it for the actual current time.
 
 In the full repository, the inherited `/india-scanner`, `/india-news`, `/india-entry`, `/india-exit`, `/india-timemachine`, `/india-risk`, `/india-budget`, `/india-alerts`, `/india-analyst` and `/india-insiders` provide additional research workflows. Exported Jainam candles can be supplied through their documented `--broker-bars` flags where supported. The inherited `/india-broker` is a separate Kite-specific manual workflow; it is not a Jainam execution adapter and is not invoked by this skill. Load only the requested workflow. These tools do not require an automated-trading setup.

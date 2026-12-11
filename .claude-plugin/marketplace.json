@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "kubera-india-trader",
-      "description": "Jainam and KuberaOS research extension with inherited India skills.",
+      "description": "Jainam equity research tools with inherited India skills.",
       "source": "./",
       "category": "productivity"
     }
