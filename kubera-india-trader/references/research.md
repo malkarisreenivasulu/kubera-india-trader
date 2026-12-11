@@ -1,0 +1,9 @@
+# Research semantics
+
+Review requires 55 completed current-session bars. It uses EMA20/50, RSI14 55-70, ADX14 >=25 with +DI>-DI, bullish Supertrend10/3 and close above available session VWAP. It labels any unknown/unverified source BLOCKED. The seven-way confluence has no independently demonstrated edge. A missing opening segment makes VWAP a partial-session approximation; histories are not forward-filled.
+
+Risk sizing is a review estimate: risk budget = capital * risk_pct / 100; initial distance = max(2 ATR14, 0.3% of entry reference), rounded down to the verified tick. Distances above 1% are blocked. Quantity is limited by estimated per-share stop distance plus estimated round-trip costs and the notional budget. These budgets cannot cap losses during gaps, non-fills or broker outages. Cost bps are explicit estimates per side; they do not claim current STT/GST/stamp/exchange/brokerage rates. Use independent current charges for actual financial decisions.
+
+Replay uses the first 70% of bars only as pre-holdout history and the remaining 30% as chronological evaluation. No parameters are fitted. It is a fixed holdout, not a walk-forward optimizer. A decision reads only earlier completed bars and enters at the next bar open with adverse slippage. A candle touching both stop and target resolves stop first. Gaps through a stop exit at the worse open; exits use adverse slippage and estimated per-side costs. It closes at the end of each session/available dataset and does not intentionally carry overnight.
+
+Replay fixes the stop and 2R target at entry. The separate ATR trailing review is not simulated by this replay. Quantity is one share. Drawdown is computed on realized trade P&L; it excludes unrealized excursions. Holidays, order queues, actual stop-limit execution, bid/ask, corporate actions, delisted constituents and changing index membership are not reproduced. No survivorship-free cross-sectional profitability claim is justified by this tool.

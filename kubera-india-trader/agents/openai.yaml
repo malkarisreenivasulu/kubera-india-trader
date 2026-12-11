@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kubera India Trader"
+  short_description: "Jainam data, ATR risk reviews and reproducible research"
+  default_prompt: "Use $kubera-india-trader to review my Indian equity candles and explain data-quality and ATR risk checks."

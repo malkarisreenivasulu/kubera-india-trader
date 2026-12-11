@@ -1,0 +1,3 @@
+# Contributor instructions
+
+Preserve upstream attribution and the existing India skill contracts. Keep new Jainam tooling read-only: no login, session rotation, order mutations or hidden execution hooks. Tests use synthetic data/mocked APIs and must not access private accounts or credentials. Keep tokens and user trading data outside the repository. Run `python3 -B -m unittest discover -s tests -q` before publishing. The new skill needs Python 3.9+; inherited tools preserve their existing compatibility. Label synthetic data and research assumptions; do not claim demonstrated profitability or current exchange rules without evidence.

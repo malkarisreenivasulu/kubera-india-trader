@@ -36,7 +36,7 @@ class Repo(unittest.TestCase):
     def test_eleven_skill_folders_at_the_root(self):
         found = sorted(d for d in os.listdir(ROOT)
                        if os.path.isfile(os.path.join(ROOT, d, "SKILL.md")))
-        self.assertEqual(found, sorted(SKILLS))
+        self.assertEqual(found, sorted(SKILLS + ["kubera-india-trader"]))
 
     def test_frontmatter_name_and_description(self):
         for s in SKILLS:
@@ -56,13 +56,13 @@ class Repo(unittest.TestCase):
     def test_plugin_manifest_points_at_the_root_skills(self):
         with open(os.path.join(ROOT, ".claude-plugin", "plugin.json")) as fh:
             plugin = json.load(fh)
-        self.assertEqual(plugin["name"], "india-day-trader-skill")
+        self.assertEqual(plugin["name"], "kubera-india-trader")
         self.assertEqual(plugin["skills"], "./")
-        self.assertEqual(plugin["description"], ABOUT)
+        self.assertIn("Jainam", plugin["description"])
         with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json")) as fh:
             market = json.load(fh)
-        self.assertEqual(market["name"], "india-day-trader-skill")
-        self.assertEqual(market["plugins"][0]["name"], "india-day-trader-skill")
+        self.assertEqual(market["name"], "kubera-india-trader")
+        self.assertEqual(market["plugins"][0]["name"], "kubera-india-trader")
 
     def test_readme_lists_every_skill(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
@@ -84,6 +84,8 @@ class Repo(unittest.TestCase):
         for s in SKILLS:
             folder = os.path.join(ROOT, s)
             for f in os.listdir(folder):
+                if not os.path.isfile(os.path.join(folder, f)):
+                    continue
                 with open(os.path.join(folder, f), encoding="utf-8", errors="replace") as fh:
                     text = fh.read()
                 for old in US_ONLY:

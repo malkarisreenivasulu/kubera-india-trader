@@ -2,3 +2,9 @@ trader-in/
 *.pyc
 __pycache__/
 .DS_Store
+.env
+.env.*
+credentials*.json
+*.sqlite*
+*.db
+research-output/

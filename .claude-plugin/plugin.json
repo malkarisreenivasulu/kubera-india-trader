@@ -1,9 +1,9 @@
 {
-  "name": "india-day-trader-skill",
-  "description": "11 Claude skills for day trading Indian stocks on NSE and BSE: scan thousands of charts, track corporate announcements, time every entry and exit, and replay every outcome before you risk a rupee.",
-  "version": "1.0.0",
+  "name": "kubera-india-trader",
+  "description": "Indian equity research with Jainam data, ATR risk reviews, reproducible replay and KuberaOS inputs.",
+  "version": "0.1.0",
   "author": {
-    "name": "india-day-trader-skill contributors"
+    "name": "Sreenivasulu Malkari; upstream India/Jake contributors credited in LICENSE"
   },
   "license": "MIT",
   "keywords": [
