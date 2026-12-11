@@ -1,6 +1,6 @@
 ---
 name: kubera-india-trader
-description: Research Indian equity intraday setups using Jainam XTS or ProTrade candles, review ATR risk and trailing stops, replay fixed rules after estimated costs, and prepare portable OHLCV analysis exports. Use for broker-data validation and reproducible decision support; this skill does not execute orders.
+description: Research Indian equity intraday setups using Jainam XTS or ProTrade candles, review ATR risk and trailing stops, freeze rules for forward paper studies, import saved NSE MCP context, replay after estimated costs, and prepare portable OHLCV exports. Use for broker-data validation and reproducible decision support; this skill does not execute orders.
 ---
 
 # Kubera India Trader
@@ -32,8 +32,14 @@ Obtain today's tick and price bands from the broker/exchange. The tools do not e
 
 For replay interpretation and risk sizing read [research assumptions](references/research.md). Keep the sample split fixed before comparing results. Do not present a synthetic example, in-sample fit, Monte Carlo frequency or historical win rate as a calibrated probability of future profit. No component establishes that this strategy is profitable.
 
-## Portable exports and inherited skills
+## Frozen studies and NSE context
+
+For a forward paper study, read [frozen paper rules](references/paper.md). Freeze settings/source hash before observations. Reuse the same card and journal for incremental `paper-step` calls; never rewrite a card to improve observed outcomes. `paper-report` checks the stored event/state/candle registry. Explicit historical clocks create RETROSPECTIVE_DEMO studies. Distinguish those from FORWARD_PAPER results and from actual broker fills. These commands have no network or order hooks.
+
+Use a connected NSE MCP source when available, after discovering its actual read tools. For saved results and receipt-age limitations, read [NSE MCP context](references/nse-mcp.md). There is no bundled/live MCP connection. Never infer exchange freshness or MIS permission from a recent file timestamp or public quote. Normalized context is revalidated and cannot promote blocked source data.
+
+## Exports and research workflows
 
 `analysis-export` writes completed timestamped OHLCV candles for the user's analysis tools. It makes no HTTP request, installs no server and exposes no execution hooks. Use `--as-of` for reproducible historical exports; omit it for the actual current time.
 
-In the full repository, the inherited `/india-scanner`, `/india-news`, `/india-entry`, `/india-exit`, `/india-timemachine`, `/india-risk`, `/india-budget`, `/india-alerts`, `/india-analyst` and `/india-insiders` provide additional research workflows. Exported Jainam candles can be supplied through their documented `--broker-bars` flags where supported. The inherited `/india-broker` is a separate Kite-specific manual workflow; it is not a Jainam execution adapter and is not invoked by this skill. Load only the requested workflow. These tools do not require an automated-trading setup.
+In the full repository, the included `/india-scanner`, `/india-news`, `/india-entry`, `/india-exit`, `/india-timemachine`, `/india-risk`, `/india-budget`, `/india-alerts`, `/india-analyst` and `/india-insiders` provide additional research workflows. Exported Jainam candles can be supplied through their documented `--broker-bars` flags where supported. The included `/india-broker` is a separate Kite-specific manual workflow; it is not a Jainam execution adapter and is not invoked by this skill. Load only the requested workflow. These tools do not require an automated-trading setup.

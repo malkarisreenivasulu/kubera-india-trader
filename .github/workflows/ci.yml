@@ -16,3 +16,4 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -B -m unittest discover -s tests -q
       - run: python kubera-india-trader/scripts/kubera.py doctor
+      - run: python examples/paper_study_demo.py

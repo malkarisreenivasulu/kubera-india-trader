@@ -8,9 +8,6 @@ from _load import ROOT
 SKILLS = ["india-scanner", "india-news", "india-entry", "india-exit", "india-timemachine",
           "india-risk", "india-budget", "india-broker", "india-alerts", "india-analyst",
           "india-insiders"]
-ABOUT = ("11 Claude skills for day trading Indian stocks on NSE and BSE: scan thousands of charts, "
-         "track corporate announcements, time every entry and exit, and replay every outcome before "
-         "you risk a rupee.")
 # skills on the way to an order carry the safety block
 ORDER_PATH = ["india-scanner", "india-entry", "india-exit", "india-timemachine", "india-budget",
               "india-insiders", "india-risk", "india-broker", "india-alerts"]
@@ -67,7 +64,7 @@ class Repo(unittest.TestCase):
     def test_readme_lists_every_skill(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
             readme = " ".join(fh.read().split())
-        for line in (ABOUT, "## Fine print", "not financial advice"):
+        for line in ("## Fine print", "not financial advice"):
             self.assertIn(line.lower(), readme.lower())
         for s in SKILLS:
             self.assertIn("/" + s, readme, s)

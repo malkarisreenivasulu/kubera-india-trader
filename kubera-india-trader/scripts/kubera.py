@@ -9,7 +9,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from exchange import attach, context
 from jainam import Jainam, load_private, normalize_protrade, normalize_xts, resolve_eq
+from paper import freeze, report, step
 from research import IST, bars_from, replay, review, trailing_review
 
 
@@ -39,6 +41,7 @@ def main(argv=None):
             q.add_argument("--as-of", type=float, default=None, help="Unix UTC seconds; omit for actual now")
         if name == "analyze":
             q.add_argument("--tick", type=float, required=True, help="Today's verified exchange tick")
+            q.add_argument("--nse-context", type=Path, help="Optional normalized NSE MCP context file")
             q.add_argument("--capital", type=float, default=100000)
             q.add_argument("--risk-pct", type=float, default=0.25)
             q.add_argument("--max-notional", type=float, default=10000)
@@ -61,6 +64,34 @@ def main(argv=None):
     q.add_argument("--clock", required=True, choices=("utc", "ist-wall", "epoch-seconds", "epoch-ms"))
     q.add_argument("--token", help="Verified ProTrade NSE equity token; not an authentication token")
     q.add_argument("--output", type=Path, required=True)
+    q = sub.add_parser("freeze")
+    q.add_argument("--card", type=Path, required=True)
+    q.add_argument("--interval", type=int, choices=(60, 300, 900), default=60)
+    q.add_argument("--tick", type=float, required=True)
+    q.add_argument("--cost-bps", type=float, default=10)
+    q.add_argument("--slippage-bps", type=float, default=2)
+    q.add_argument("--no-trail", action="store_true")
+    q.add_argument(
+        "--as-of", type=float, help="Explicit time creates a retrospective DEMO, not a forward study"
+    )
+    q = sub.add_parser("paper-step")
+    q.add_argument("input", type=Path)
+    q.add_argument("--card", type=Path, required=True)
+    q.add_argument("--journal", type=Path, required=True)
+    q.add_argument("--as-of", type=float)
+    q = sub.add_parser("paper-report")
+    q.add_argument("--journal", type=Path, required=True)
+    q.add_argument("--output", type=Path)
+    q = sub.add_parser("nse-context")
+    q.add_argument("input", type=Path)
+    q.add_argument("--symbol", required=True)
+    q.add_argument(
+        "--observed-at",
+        type=float,
+        required=True,
+        help="Actual MCP receipt time; not a verified exchange price timestamp",
+    )
+    q.add_argument("--output", type=Path, required=True)
     sub.add_parser("doctor")
     a = p.parse_args(argv)
     if a.command == "doctor":
@@ -71,6 +102,14 @@ def main(argv=None):
             "apis": ["XTS", "ProTrade v2"],
             "credential_values_read": False,
         }
+    elif a.command == "freeze":
+        result = freeze(a.card, a.interval, a.cost_bps, a.slippage_bps, not a.no_trail, a.as_of, a.tick)
+    elif a.command == "paper-step":
+        result = step(json.loads(a.card.read_text()), json.loads(a.input.read_text()), a.journal, a.as_of)
+    elif a.command == "paper-report":
+        result = report(a.journal)
+    elif a.command == "nse-context":
+        result = context(json.loads(a.input.read_text()), a.symbol, a.observed_at)
     elif a.command == "trail-review":
         result = trailing_review(a.entry, a.initial_stop, a.current_stop, a.best_price, a.atr, a.tick)
     elif a.command == "export":
@@ -133,6 +172,10 @@ def main(argv=None):
                 a.max_notional,
                 a.cost_bps,
             )
+            if a.nse_context:
+                result = attach(
+                    result, json.loads(a.nse_context.read_text()), time.time() if a.as_of is None else a.as_of
+                )
         elif a.command == "replay":
             result = replay(doc, a.interval, a.cost_bps, a.slippage_bps)
         else:

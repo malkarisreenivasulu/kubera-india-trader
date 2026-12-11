@@ -1,23 +1,28 @@
 # Kubera India Trader
 
+[![Research tests](https://github.com/malkarisreenivasulu/kubera-india-trader/actions/workflows/ci.yml/badge.svg)](https://github.com/malkarisreenivasulu/kubera-india-trader/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Indian equity research skills with **Jainam XTS + ProTrade v2**, deterministic trend studies, ATR risk reviews, chronological holdout replay, and portable analysis exports.
 
 Built for Indian equity research with Jainam data, transparent risk reviews and reproducible analysis. MIT licensed. This is an independent community project, not affiliated with or endorsed by Jainam, NSE or any broker.
 
-**No profitability is established. New Jainam tools are read-only and cannot place, modify or cancel an order.** The inherited Kite-specific manual broker workflow is separate. No live process is started by installing this pack.
+**No profitability is established. New Jainam tools are read-only and cannot place, modify or cancel an order.** The separate Kite-specific manual broker workflow is separate. No live process is started by installing this pack.
 
-## What is new
+## Research workbench
 
 | Addition | Observable behavior |
 | --- | --- |
 | Jainam API separation | Distinct XTS and ProTrade v2 routes, credentials and response clocks; TLS verified, redirects rejected |
-| Broker candle export | Resolves tradeable NSE EQ for XTS; exports timezone-aware candle files accepted by inherited broker-aware tools |
+| Broker candle export | Resolves tradeable NSE EQ for XTS; exports timezone-aware candle files accepted by broker-aware tools |
 | Deterministic studies | EMA20/50, Wilder ATR/ADX/DI/RSI, Supertrend10/3 and candle-based session VWAP |
 | Data-quality gates | Rejects duplicate, unordered, gapped, invalid or nonfinite bars; excludes forming bars; stale/source/warm-up reasons remain visible |
 | ATR risk review | Tick-rounded stop proposals, cost-aware risk/notional sizing and monotone trailing proposals; no broker modifications |
+| Frozen paper studies | Immutable settings/source hash, persisted candles, one-share paper entries and prior-bar ATR trailing |
+| Audit reports | Transactional observations, idempotent processing and verification of events, state and candle history |
+| NSE MCP context | Import saved tool results with identity/numeric/receipt-age checks; never treat public context as executable prices |
 | Reproducible research | Input SHA-256, explicit as-of clock, chronological fixed holdout, next-bar-open fills, adverse slippage and stop-first ambiguity handling |
 | Portable analysis export | Generates timestamped OHLCV JSON for user-owned analysis tools |
-| Codex + Claude | New `$kubera-india-trader` skill plus the 11 inherited India skills; runnable offline synthetic demo |
+| Codex + Claude | New `$kubera-india-trader` skill plus the Indian-market workflow collection; runnable offline synthetic demo |
 
 These are implemented features, not a claim to be the best or a guaranteed trading edge. See [research assumptions](kubera-india-trader/references/research.md) for material limitations.
 
@@ -29,6 +34,7 @@ Python 3.9+; new tools have no third-party Python dependencies.
 git clone https://github.com/malkarisreenivasulu/kubera-india-trader.git
 cd kubera-india-trader
 python3 kubera-india-trader/scripts/kubera.py doctor
+python3 examples/paper_study_demo.py
 python3 kubera-india-trader/scripts/kubera.py analyze examples/synthetic-session.json --interval 60 --tick 0.05 --as-of 1796969701
 python3 kubera-india-trader/scripts/kubera.py replay examples/synthetic-session.json --interval 60
 python3 kubera-india-trader/scripts/kubera.py analysis-export examples/synthetic-session.json --interval 60 --output /tmp/analysis-export.json
@@ -36,6 +42,23 @@ python3 -B -m unittest discover -s tests -q
 ```
 
 The example is **synthetic**, deliberately blocked as an unverified live source. Its fixed as-of is 11 December 2026, 11:45:01 IST. Historical results from it have no market-performance significance. Never relabel synthetic/public data as broker data.
+
+## From data to an auditable study
+
+```mermaid
+flowchart LR
+  A[Jainam XTS / ProTrade candles] --> C[Closed-bar validation]
+  B[Optional saved NSE MCP context] --> D[Deterministic research review]
+  C --> D
+  D --> E[Freeze study settings and engine hash]
+  E --> F[Forward paper observations]
+  F --> G[ATR trail simulation and audit journal]
+  G --> H[Review reports / portable exports]
+```
+
+[Forward paper guide](kubera-india-trader/references/paper.md): freeze rules before observing new data, process candles repeatedly without duplicate trades, and inspect the hash-linked report. Explicit historical clocks are always labeled RETROSPECTIVE_DEMO. Paper fills are assumptions, not actual broker fills.
+
+[NSE MCP guide](kubera-india-trader/references/nse-mcp.md): supply saved exchange context when an NSE MCP connection is available. The package does not install a server or claim live connectivity. Broker candles remain the source for price studies; public context is never promoted to execution-grade quotes.
 
 ## Install the skills
 
@@ -63,9 +86,9 @@ Read [API configuration and exports](kubera-india-trader/references/jainam.md). 
 
 Both adapters are fixture-tested. Live account validation, current MIS permissions and ProTrade response variations remain operator checks. Public data providers can fail or be delayed. The new CLI does not silently substitute public prices after a broker failure.
 
-## Existing Indian-market workflows
+## Research workflows
 
-The inherited pack provides:
+Available workflows:
 
 | Skill | Purpose |
 | --- | --- |
@@ -76,16 +99,14 @@ The inherited pack provides:
 | `/india-timemachine` | Historical and resampling scenarios, not calibrated future odds |
 | `/india-risk` | Rule-based risk review |
 | `/india-budget` | Position and charge estimates |
-| `/india-broker` | Inherited Kite-only manual tickets and explicit approval workflow |
+| `/india-broker` | Kite-only manual tickets and explicit approval workflow |
 | `/india-alerts` | Local price alerts |
 | `/india-analyst` | Quarterly filings analysis |
 | `/india-insiders` | Disclosed insider and bulk-deal context |
 
-The original upstream description is: 11 Claude skills for day trading Indian stocks on NSE and BSE: scan thousands of charts, track corporate announcements, time every entry and exit, and replay every outcome before you risk a rupee.
 
-Inherited dated holiday, closing-auction, fee and broker square-off assumptions need current official verification. This fork does not certify them as current rules. The new review/replay tools are separate from those assumptions. [Original usage](UPSTREAM_README.md) and [upstream comparison/provenance](docs/UPSTREAMS.md) document the boundary.
+Holiday, closing-auction, fee and broker square-off settings require current official verification. The review/replay tools state their assumptions explicitly.
 
-For swing research, [india-swing-trader](https://github.com/niftytrader36/india-swing-trader) is a complementary separate project; its engine is not bundled or represented as implemented here.
 
 ## Portable exports
 

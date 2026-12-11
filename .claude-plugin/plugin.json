@@ -1,9 +1,9 @@
 {
   "name": "kubera-india-trader",
-  "description": "Indian equity research with Jainam data, ATR risk reviews, reproducible replay and portable analysis exports.",
-  "version": "0.1.1",
+  "description": "Indian equity research with Jainam, NSE context, frozen paper studies and auditable ATR trailing simulations.",
+  "version": "0.2.0",
   "author": {
-    "name": "Sreenivasulu Malkari; upstream India/Jake contributors credited in LICENSE"
+    "name": "Sreenivasulu Malkari"
   },
   "license": "MIT",
   "keywords": [

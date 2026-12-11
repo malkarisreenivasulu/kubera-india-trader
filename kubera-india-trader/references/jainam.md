@@ -25,7 +25,7 @@ Reference: [Jainam developer documentation](https://protrade.jainam.in/open-apid
 
 The chart route is POST `/chart/history`, with `token`, `resolution` in minutes, `from`/`to` epoch-millisecond request strings, and `exchange: NSE`. `--token` is the day's independently verified instrument token, never an authentication token. Select response units explicitly with `--clock epoch-seconds` or `epoch-ms`. The normalizer supports `t/o/h/l/c/v` arrays at the root or under `data`; unknown envelopes fail rather than invent a mapping. This shape is fixture-tested and must be checked against the account's actual chart response. It is not claimed live-validated.
 
-## Inherited research compatibility
+## Research workflow compatibility
 
 ```sh
 python3 india-entry/entry.py check POWERGRID --broker-bars /tmp/powergrid-broker.json

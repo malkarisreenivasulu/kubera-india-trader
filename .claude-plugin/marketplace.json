@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "kubera-india-trader",
-      "description": "Jainam equity research tools with inherited India skills.",
+      "description": "Indian equity research workflows with Jainam data and reproducible reviews.",
       "source": "./",
       "category": "productivity"
     }
